@@ -1,0 +1,18 @@
+---
+backglassChecksum: "17397B9B0E580E008959314B60740BAB"   # The Mountain Remembers.directb2s (inside The_Mountain_Remembers.7z)
+backglassNotes: "Download - 'The Mountain Remembers.7z'"
+backglassVPSId: "l8kSpmbYyZ"
+fps: 60
+specialDMDArchiveRoot: "The Mountain Remembers/MountainRemembersDMD"
+specialDMDBundled: true
+specialDMDType: "FlexDMD"
+tableNotes: "Download - 'The Mountain Remembers 0.1.3.zip'"
+tableVPSId: "e5UKpk_wOV"
+tagline: "'Good luck on your climb, and don’t forget your oxygen!'"
+testers:
+  - "Rocjr73"
+vpxArchiveFormat: "zip"
+vpxChecksum:
+  - "AD44F6F23569549E22DD6586EA2292DD"   # The_Mountain_Remembers_0_1_3.zip
+  - "7509E8B56D7D1D46575099EE3C5C9A15"   # The Mountain Remembers/The Mountain Remembers.vpx
+vpxVPSId: "660Hk0nazJ"
