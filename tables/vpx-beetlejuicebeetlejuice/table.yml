@@ -1,0 +1,16 @@
+---
+fps: 60
+pupArchiveFormat: "zip"
+pupArchiveRoot: "Beetlejuice Beetlejuice 1.2.0 VPX 2026/BJBJ"
+pupBundled: true
+pupChecksum: "F432E2BAAD7DCABA698933DF092464CF"
+pupNotes: "Included with table download"
+pupRequired: true
+pupVersion: "1.2.0"
+tableNotes: "Download - 'Beetlejuice Beetlejuice 1.2.0 VPX 2026.zip'"
+tableVPSId: "PadFAp9Oes"
+tagline: "'Say it once... Say it twice... But we dare you to say it THREE TIMES.'"
+testers:
+  - "Rocjr73"
+vpxChecksum: "FF965EB89633CBF734C41168595BFD51"
+vpxVPSId: "LRi2YQpioz"
