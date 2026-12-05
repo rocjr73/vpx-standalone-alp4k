@@ -6,6 +6,7 @@ fps: 60
 romBundled: true
 romChecksum: "712C9FF61BE0834F9E154AFD67660A06"
 romNotes: "Included with table download"
+romVersionOverride: "ironmaid"
 tableNotes: "Download - '1660542324_packblues2020.zip'"
 tableVPSId: "o9uyN2zm"
 tagline: >-
