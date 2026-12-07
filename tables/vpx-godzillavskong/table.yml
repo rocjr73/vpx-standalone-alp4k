@@ -11,12 +11,14 @@ coloredROMPin2DMD: true
 fps: 60
 mainNotes: "'version 2.0'"
 romChecksum: "BB53C6E3C70060579851C70FFC22846F"
-romNotes: "Download - 'godzilla.zip'"
+romNotes: "Download - 'godzilla.zip'" 
 romVPSId: "36v4H1XYOj"
 tableNotes: "Download - 'godzillavskong.zip'"
 tableVPSId: "U_JnpOw2L2"
 tagline: "'One will fall'"
 testers:
   - "Rocjr73"
+  - "Filth"
+  - "PBW23"
 vpxChecksum: "E6627B53FB7069E05AD776AA3A1DBAA4"
 vpxVPSId: "O9gS0uNl2P"
