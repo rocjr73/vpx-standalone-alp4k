@@ -1,0 +1,16 @@
+---
+fps: 60
+pupArchiveFormat: "zip"
+pupArchiveRoot: "Forrest Gump/Forrest"
+pupChecksum: "FB24F30972C3AF6D6753BA40143F6A43"
+pupNotes: "Download - 'Forrest Gump.zip'"
+pupRequired: true
+pupVersion: "2.0.1"
+pupVPSId: "Tb4RT56taB"
+tableNotes: "Download - 'Forrest Gump Mod (original 2023) v3.0.0.VPX'"
+tableVPSId: "rXSzY55H4K"
+tagline: "'The world will never be the same once you've seen it through the eyes of Forrest Gump.'"
+testers:
+  - "Rocjr73"
+vpxChecksum: "BF7E37FDCD3A4045AF5FC4EE57516D3E"
+vpxVPSId: "EIM577VQ_Y"
