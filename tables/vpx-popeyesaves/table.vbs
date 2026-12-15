@@ -362,6 +362,7 @@ Sub Table1_exit():Controller.Pause = False:Controller.Stop:End Sub
 Sub GameTimer_Timer
 	RollingUpdate
 	UpperPlayfieldScan  ' Checks for Z value for upper PF flippers
+	LockSteer           ' Lockjaw - turns the kicked ball toward the right flipper
 	LockjawWatchdog     ' Lockjaw fix - frees a ball stuck in Bluto's mouth
 End Sub
 
@@ -414,7 +415,11 @@ end sub
 ' goes to the KICKOUT stack (sw 87) and the ROM kicks it again.
 ' The kick is also stronger so it clears the mouth to begin with.
 '*************************************************************
-Const LockKickForce = 9				' original 6; raise to 10-12 if balls still fall back
+Const LockKickForce = 11				' original 6, then 9; higher = faster out of Bluto's mouth
+Const LockAimRight = 1				' 1 = steer the ball to the right flipper once it is out of the mouth, 0 = off
+Const LockSteerDist = 110			' how far below the kicker (VP units) the ball must be before it is steered
+Const LockSlopePull = 0.19			' how hard the table slope pulls the ball down; higher = aims further right
+Const LockAimAdjust = 0				' fine tune in degrees: minus = further right, plus = further left
 Const LockFallbackWindow = 1500		' ms after a kick in which a returning ball counts as a fall-back
 Const LockDebug = 0					' 1 = write Lockjaw events to the script debug output
 Dim LockKickTime: LockKickTime = -100000
@@ -427,6 +432,55 @@ End Sub
 ' each retry kicks harder and more upward so it clears Bluto's lip.
 Dim LockRetry: LockRetry = 0
 
+' Steering: the sides of Bluto's mouth straighten out an angled kick, so the ball is
+' kicked at the original angle and turned toward the right flipper once it is clear.
+Dim LockSteerID: LockSteerID = -1
+
+Sub LockSteer
+	If LockSteerID < 0 Then Exit Sub
+	If GameTime - LockKickTime > LockFallbackWindow Then LockSteerID = -1 : Exit Sub
+	Dim BOT, b
+	BOT = GetBalls
+	For b = 0 To UBound(BOT)
+		If BOT(b).ID = LockSteerID Then
+			If BOT(b).y - Lockup.y > LockSteerDist And BOT(b).vely > 0 Then
+				LockSteerID = -1
+				LockAimBall BOT(b)
+			End If
+			Exit Sub
+		End If
+	Next
+	LockSteerID = -1	' ball is gone (fell back in)
+End Sub
+
+Sub LockAimBall(aBall)
+	Dim tx, ty, dx, dy, vx, vy, vxa, t, i, spd, adj
+	' Target: middle of the resting right flipper bat
+	tx = RightFlipper.x + RightFlipper.Length * 0.5 * Sin(Radians(RightFlipper.StartAngle))
+	ty = RightFlipper.y - RightFlipper.Length * 0.5 * Cos(Radians(RightFlipper.StartAngle))
+	dx = tx - aBall.x
+	dy = ty - aBall.y
+	If dy <= 0 Then Exit Sub
+	spd = Sqr(aBall.velx ^ 2 + aBall.vely ^ 2)
+	If spd < LockKickForce Then spd = LockKickForce
+	' The slope speeds the ball down the table, so it needs more sideways speed than a straight line
+	vx = 0 : vy = spd
+	For i = 1 To 12
+		t = (Sqr(vy * vy + 2 * LockSlopePull * dy) - vy) / LockSlopePull
+		vx = dx / t
+		If vx > spd * 0.9 Then vx = spd * 0.9
+		If vx < -spd * 0.9 Then vx = -spd * 0.9
+		vy = Sqr(spd * spd - vx * vx)
+	Next
+	' Fine tune: minus turns further right, plus further left
+	adj = Radians(-LockAimAdjust)
+	vxa = vx * Cos(adj) + vy * Sin(adj)
+	vy = vy * Cos(adj) - vx * Sin(adj)
+	aBall.velx = vxa
+	aBall.vely = vy
+	LockLog "steered at x=" & Int(aBall.x) & " y=" & Int(aBall.y) & " velx=" & Round(vxa, 1) & " vely=" & Round(vy, 1)
+End Sub
+
 Sub SolLockKickout(enabled)
 	If Not enabled Then Exit Sub
 	If bsLockKickout.Balls <= 0 Then
@@ -436,7 +490,7 @@ Sub SolLockKickout(enabled)
 	' A kick that didn't come back within the window was a success: start over
 	If GameTime - LockKickTime > LockFallbackWindow Then LockRetry = 0
 
-	Dim kForce, kIncl
+	Dim kForce, kIncl, kBall
 	Select Case LockRetry
 		Case 0: kForce = LockKickForce: kIncl = 0
 		Case 1: kForce = LockKickForce + 3: kIncl = 0.2
@@ -445,7 +499,9 @@ Sub SolLockKickout(enabled)
 	End Select
 
 	bsLockKickout.Balls = bsLockKickout.Balls - 1
-	Lockup.CreateSizedBall BallSize / 2
+	Set kBall = Lockup.CreateSizedBall(BallSize / 2)
+	LockSteerID = -1
+	If LockAimRight = 1 Then LockSteerID = kBall.ID
 	Lockup.Kick 164, kForce, kIncl
 	' Standalone can re-catch the ball the kicker just kicked (PC ignores it).
 	' Switch the kicker off briefly so the ball can leave the mouth.
