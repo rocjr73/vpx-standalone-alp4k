@@ -14,7 +14,7 @@ testers:
 vpxArchiveFormat: "zip"
 vpxChecksum:
   - "E2E8CF2FD65959710C49653937F4D079"
-  - "998C535A97E6549997D11819D4D6730C"
+  - "F2BE6E02EB6B92AAC3F17A75E07B731E"
 vpxExtractExtra:
   - "Grinch's How to Steal Christmas/Music"
   - "Grinch's How to Steal Christmas/Tables/Grinch"
